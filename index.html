@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tıp Takip">
+<title>Tıp Kazandırma – Konu Takip</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3f8;--card:#fff;--tx:#4a2f3d;--mu:#a07a8c;--ac:#e0679a;--tr:#fbdbe7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1520;--card:#2a1f2d;--tx:#f6e6ee;--mu:#c3a2b4;--ac:#f08ab6;--tr:#43304a}}
+:root[data-theme="dark"]{--bg:#1d1520;--card:#2a1f2d;--tx:#f6e6ee;--mu:#c3a2b4;--ac:#f08ab6;--tr:#43304a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 Quicksand,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font:600 28px 'Playfair Display',Georgia,serif;color:var(--ac);text-align:center;margin:8px 0 2px}
+.sub{text-align:center;color:var(--mu);margin:0 0 16px}
+.bar{height:10px;background:var(--tr);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f7a1c4,#c79bf2);border-radius:6px;width:0;transition:width .3s}
+.top{background:var(--card);border-radius:24px;padding:18px;margin-bottom:14px;text-align:center;box-shadow:0 6px 20px rgba(224,103,154,.18)}
+.top b{font-size:34px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border:0;border-radius:999px;font-weight:600;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.tabs button.on{background:linear-gradient(90deg,#f08ab6,#b995f0);color:#fff}
+details{background:var(--card);border-radius:20px;box-shadow:0 4px 14px rgba(224,103,154,.12);margin-bottom:10px;padding:0 14px}
+summary{padding:14px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;font-weight:600}
+summary span{color:var(--mu);font-weight:400}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--tr)}
+.row .n{flex:1}
+.row label{display:flex;align-items:center;gap:5px;color:var(--mu);font-size:13px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac)}
+.st{color:var(--mu);font-size:12px;text-align:center;margin:14px 0}
+.card{background:var(--card);border-radius:20px;padding:14px 16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(224,103,154,.12)}
+.card h3{margin:0 0 8px;font-size:15px;color:var(--ac)}
+.mu{color:var(--mu);font-size:13px;margin-top:4px}
+.row{flex-wrap:wrap}
+.row label.n{display:flex;gap:8px;align-items:center;min-width:140px;color:var(--tx);font-size:16px}
+.num{display:flex;flex-direction:column;font-size:11px;color:var(--mu)}
+.num input,.card input,.card select,.card textarea,.note,.row>input{font:inherit;padding:6px 8px;border:1px solid var(--tr);border-radius:10px;background:var(--bg);color:var(--tx);box-sizing:border-box}
+.num input{width:60px}
+.note{width:100%;font-size:13px}
+.row button,.card button,.eb{font:inherit;border:0;border-radius:999px;padding:6px 12px;background:var(--ac);color:#fff;cursor:pointer}
+.x{background:var(--tr)!important;color:var(--tx)!important}
+textarea{width:100%;min-height:60px}
+.tabs button{font-size:14px;padding:10px 4px}
+.top .mu input{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<p class="sub">Her gün küçük bir adım ✨</p>
+<div class="tabs"><button data-g="Bugün" class="on">Bugün</button><button data-g="TYT">TYT</button><button data-g="AYT">AYT</button><button data-g="Denemeler">Denemeler</button></div>
+<div id="v"></div>
+<div class="st" id="st"></div>
+</main>
+<script>
+const D={TYT:{
+"Türkçe":["Sözcükte anlam","Cümlede anlam","Paragraf","Ses bilgisi","Yazım kuralları","Noktalama","Sözcük türleri","Cümle ögeleri","Anlatım bozukluğu"],
+"Matematik":["Temel kavramlar","Sayı basamakları","Bölme-bölünebilme","EBOB-EKOK","Rasyonel sayılar","Üslü-köklü sayılar","Denklemler","Oran-orantı","Problemler","Kümeler","Fonksiyonlar","Permütasyon-olasılık","Veri-istatistik"],
+"Geometri":["Açılar","Üçgenler","Çokgenler-dörtgenler","Çember-daire","Analitik geometri","Katı cisimler"],
+"Fizik":["Fizik bilimine giriş","Madde-özellikleri","Hareket","Kuvvet-Newton","İş-güç-enerji","Isı-sıcaklık","Elektrostatik","Optik","Dalgalar"],
+"Kimya":["Kimya bilimi","Atom-periyodik sistem","Kimyasal türler arası etkileşim","Maddenin halleri","Karışımlar","Asit-baz-tuz","Kimya ve enerji"],
+"Biyoloji":["Canlıların ortak özellikleri","Hücre","Hücre bölünmeleri","Kalıtım","Ekosistem","Canlıların sınıflandırılması"],
+"Tarih":["Tarih bilimi","İlk Türk devletleri","İslamiyet-Türk İslam devletleri","Osmanlı","Kurtuluş Savaşı","İnkılaplar"],
+"Coğrafya":["Harita bilgisi","İklim","Yerşekilleri","Nüfus-yerleşme","Türkiye'nin ekonomisi"],
+"Felsefe":["Felsefeye giriş","Bilgi-varlık felsefesi","Ahlak-siyaset felsefesi"],
+"Din Kültürü":["İnanç","İbadet","Ahlak","Hz. Muhammed"]},
+AYT:{
+"Matematik":["Polinomlar","İkinci dereceden denklemler","Trigonometri","Logaritma","Diziler","Limit","Türev","İntegral"],
+"Fizik":["Vektörler","Bağıl hareket","Atışlar","İtme-momentum","Tork-denge","Elektrik-manyetizma","Dönme hareketi","Basit harmonik hareket","Modern fizik"],
+"Kimya":["Modern atom teorisi","Gazlar","Çözeltiler","Kimyasal tepkimelerde enerji-hız","Kimyasal denge","Asit-baz dengesi","Elektrokimya","Organik kimya"],
+"Biyoloji":["Sinir sistemi","Endokrin sistem","Duyu organları","Destek-hareket","Sindirim","Dolaşım","Solunum","Boşaltım","Üreme-gelişim","Genetik-protein sentezi","Fotosentez-kemosentez","Hücresel solunum","Bitki biyolojisi"]}};
+const DB="__DB__",URL_=DB+"/tip-c2bb219124cc1eaa.json";let lastSave=0;
+const KEY="tip-takip-v2",INT=[3,7,21];
+let S,G="Bugün",dref=null,EDIT=false;const OPEN=new Set();
+const $=s=>document.querySelector(s);
+const td=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const df=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const h=(t,p,...c)=>{const e=document.createElement(t);for(const k in p||{}){const v=p[k];if(k==="on")for(const n in v)e["on"+n]=v[n];else if(k==="cls")e.className=v;else e[k]=v}c.flat().forEach(x=>x!=null&&e.append(x));return e};
+const key=(g,l,t)=>g+"|"+l+"|"+t;
+const fresh=()=>({t:{},ex:[],log:{},msg:"",exam:"2027-06-19",start:td(),D:JSON.parse(JSON.stringify(D))});
+const norm=x=>Object.assign(fresh(),x||{});
+function load(){try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=fresh()}}
+function setSt(t){$("#st").textContent=t}
+async function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ if(!DB.startsWith("https://")){setSt("Bu cihaza kaydedildi");return}
+ lastSave=Date.now();
+ try{const r=await fetch(URL_,{method:"PUT",body:JSON.stringify({s:JSON.stringify(S)})});if(!r.ok)throw 0;setSt("Kaydedildi ✓")}catch(e){setSt("Ortak kayıt olmadı, bu cihaza kaydedildi")}}
+function*all(){for(const g in S.D)for(const l in S.D[g])for(const t of S.D[g][l])yield[g,l,t,key(g,l,t)]}
+const R=k=>S.t[k]||{};
+function mut(k,o){S.t[k]=Object.assign({},S.t[k],o);save();render()}
+function act(q){const d=td(),l=S.log[d]||(S.log[d]={q:0});l.q+=q||0}
+const score=v=>(v.a?1:0)+(v.q>0?1:0);
+function pct(g,l){const ts=S.D[g][l];if(!ts.length)return 0;let c=0;ts.forEach(t=>c+=score(R(key(g,l,t))));return Math.round(c/ts.length/2*100)}
+function total(){let c=0,n=0;for(const[,,,k]of all()){c+=score(R(k));n+=2}return n?Math.round(c/n*100):0}
+function streak(){let n=0,d=td();if(!S.log[d])d=add(d,-1);while(S.log[d]){n++;d=add(d,-1)}return n}
+function due(){const o=[],t=td();for(const[g,l,tp,k]of all()){const v=R(k),r=v.r||0;if(v.a&&v.d&&r<3){const dd=add(v.d,INT[r]);if(dd<=t)o.push({l,tp,k,late:df(dd,t)})}}return o.sort((a,b)=>b.late-a.late)}
+function weak(){const o=[];for(const[g,l,tp,k]of all()){const v=R(k);if(v.q>=10&&(v.w||0)/v.q>=.3)o.push({l,tp,rate:Math.round((v.w||0)/v.q*100)})}return o.sort((a,b)=>b.rate-a.rate).slice(0,5)}
+function nextNew(n){const o=[];for(const[g,l,tp,k]of all())if(!R(k).a){o.push({l,tp,k});if(o.length>=n)break}return o}
+const card=(t,...c)=>h("div",{cls:"card"},h("h3",{},t),...c);
+const line=(txt,btn,fn)=>h("div",{cls:"row"},h("div",{cls:"n"},txt),h("button",{on:{click:fn}},btn));
+function today(){
+ const w=h("div"),rem=df(td(),S.exam),tot=Math.max(1,df(S.start,S.exam)),exp=Math.max(0,Math.min(100,Math.round(df(S.start,td())/tot*100))),p=total();
+ w.append(h("div",{cls:"top"},h("b",{},String(Math.max(0,rem)))," gün kaldı",
+  h("div",{cls:"mu"},"Sınav tarihi: ",h("input",{type:"date",value:S.exam,on:{change:e=>{if(e.target.value){S.exam=e.target.value;save();render()}}}})),
+  h("div",{cls:"mu"},`İlerleme %${p} · geçen süre %${exp} · `+(p>=exp?"tempo yerinde 💪":"biraz geride, toparlanır 🌷")),
+  h("div",{cls:"mu"},"🔥 "+streak()+" gün üst üste çalışıldı")));
+ const rv=due(),plan=[];rv.slice(0,2).forEach(x=>plan.push(line("🔁 "+x.l+" · "+x.tp,"Tekrar ettim",()=>{act();mut(x.k,{r:(R(x.k).r||0)+1})})));
+ nextNew(Math.max(1,3-plan.length)).forEach(x=>plan.push(line("📖 "+x.l+" · "+x.tp,"Çalıştım",()=>{act();mut(x.k,{a:true,d:td(),r:0})})));
+ w.append(card("Bugünün planı",plan.length?plan:h("div",{cls:"mu"},"Bugün için plan yok 🎉")));
+ if(rv.length>2)w.append(card("Tekrar zamanı ("+rv.length+")",rv.slice(2,10).map(x=>line(x.l+" · "+x.tp+(x.late?" ("+x.late+" gün gecikti)":""),"Tekrar ettim",()=>{act();mut(x.k,{r:(R(x.k).r||0)+1})}))));
+ let st=0,q=0,ad=0;for(const[,,,k]of all()){const v=R(k);if(v.a&&v.d&&df(v.d,td())<7)st++}
+ for(let i=0;i<7;i++){const l=S.log[add(td(),-i)];if(l){ad++;q+=l.q||0}}
+ w.append(card("Bu hafta",h("div",{},`${st} konu çalışıldı · ${q} soru çözüldü · ${ad}/7 gün aktif`)));
+ const wk=weak();w.append(card("Zayıf konular",wk.length?wk.map(x=>h("div",{cls:"row"},h("div",{cls:"n"},x.l+" · "+x.tp),"%"+x.rate+" yanlış")):h("div",{cls:"mu"},"En az 10 soru çözülen konularda yanlış oranı %30 üstüyse burada görünür.")));
+ w.append(card("Günün notu 💌",h("textarea",{value:S.msg||"",placeholder:"Ona bir not bırak…",on:{change:e=>{S.msg=e.target.value;save()}}})));
+ w.append(h("div",{cls:"mu"},"📱 Ana ekrana eklemek için tarayıcıda Paylaş → Ana Ekrana Ekle."));
+ return w}
+const num=(lab,val,fn)=>h("label",{cls:"num"},lab,h("input",{type:"number",min:0,value:val||"",on:{change:e=>fn(Math.max(0,parseInt(e.target.value)||0))}}));
+function lessons(g){
+ const w=h("div"),p=total();
+ w.append(h("div",{cls:"top"},h("b",{},p+"%")," genel ilerleme",h("div",{cls:"bar",style:"margin-top:8px"},h("i",{style:"width:"+p+"%"})),
+  h("div",{cls:"mu"},h("button",{cls:"eb",on:{click:()=>{EDIT=!EDIT;render()}}},EDIT?"Düzenlemeyi bitir":"✏️ Konuları düzenle"))));
+ for(const l in S.D[g]){
+  const id=g+l,pc=pct(g,l);
+  const d=h("details",{on:{toggle:()=>{d.open?OPEN.add(id):OPEN.delete(id)}}},h("summary",{},h("div",{},l),h("span",{},(pc===100?"🎀 ":"")+"%"+pc)),h("div",{cls:"bar",style:"margin-bottom:8px"},h("i",{style:"width:"+pc+"%"})));
+  d.open=OPEN.has(id);
+  S.D[g][l].forEach((tp,i)=>{const k=key(g,l,tp),v=R(k);
+   d.append(h("div",{cls:"row"},
+    h("label",{cls:"n"},h("input",{type:"checkbox",checked:!!v.a,on:{change:e=>{const c=e.target.checked;if(c)act();mut(k,{a:c,d:c?td():null,r:0})}}}),tp),
+    num("Soru",v.q,x=>{const dl=x-(v.q||0);if(dl>0)act(dl);mut(k,{q:x})}),
+    num("Yanlış",v.w,x=>mut(k,{w:x})),
+    EDIT?h("button",{cls:"x",title:"Konuyu sil",on:{click:()=>{S.D[g][l].splice(i,1);save();render()}}},"×"):null,
+    h("input",{cls:"note",placeholder:"Not (örn. tekrar bak)",value:v.n||"",on:{change:e=>mut(k,{n:e.target.value})}})))});
+  if(EDIT){const i=h("input",{placeholder:"Yeni konu"});d.append(h("div",{cls:"row"},i,
+   h("button",{on:{click:()=>{const t=i.value.trim();if(t&&!S.D[g][l].includes(t)){S.D[g][l].push(t);save();render()}}}},"Konu ekle"),
+   h("button",{cls:"x",on:{click:()=>{delete S.D[g][l];save();render()}}},"Dersi sil")))}
+  w.append(d)}
+ if(EDIT){const i=h("input",{placeholder:"Yeni ders adı"});w.append(h("div",{cls:"card"},i," ",h("button",{on:{click:()=>{const t=i.value.trim();if(t&&!S.D[g][t]){S.D[g][t]=[];save();render()}}}},"Ders ekle")))}
+ return w}
+function chart(g){const a=S.ex.filter(x=>x.g===g);if(!a.length)return null;
+ const mx=g==="TYT"?120:80,W=300,H=110,pts=a.map((x,i)=>[a.length>1?10+i*(W-20)/(a.length-1):W/2,H-8-(Number(x.n)||0)/mx*(H-16)].map(v=>v.toFixed(1)));
+ const c=card(g+" netleri (son: "+a[a.length-1].n+")");
+ c.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 ${W} ${H}" width="100%"><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${pts.map(p=>p.join(",")).join(" ")}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--ac)"/>`).join("")}</svg>`);return c}
+function exams(){
+ const w=h("div"),sel=h("select",{},h("option",{},"TYT"),h("option",{},"AYT")),dt=h("input",{type:"date",value:td()}),net=h("input",{type:"number",step:"0.25",placeholder:"Net"});
+ w.append(card("Deneme ekle",sel," ",dt," ",net," ",h("button",{on:{click:()=>{const n=parseFloat(net.value);if(isNaN(n)||!dt.value)return;act();S.ex.push({g:sel.value,d:dt.value,n});S.ex.sort((a,b)=>a.d<b.d?-1:1);save();render()}}},"Ekle")));
+ ["TYT","AYT"].forEach(g=>{const c=chart(g);if(c)w.append(c)});
+ if(S.ex.length)w.append(card("Denemeler",S.ex.map((x,i)=>[x,i]).reverse().map(([x,i])=>h("div",{cls:"row"},h("div",{cls:"n"},x.d+" · "+x.g+" · "+x.n+" net"),h("button",{cls:"x",on:{click:()=>{S.ex.splice(i,1);save();render()}}},"×")))));
+ return w}
+function render(){const v=$("#v");v.textContent="";v.append(G==="Bugün"?today():G==="Denemeler"?exams():lessons(G))}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{G=b.dataset.g;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));render()});
+load();render();setSt("Bu cihaza kaydedildi");
+async function pull(){if(!DB.startsWith("https://")||Date.now()-lastSave<6000)return;
+ try{const r=await fetch(URL_);if(!r.ok)throw 0;const x=await r.json();
+  if(x&&typeof x.s==="string"){S=norm(JSON.parse(x.s));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+   const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA/.test(a.tagName)))render();setSt("Senkron ✓")}
+  else if(x===null)save()}catch(e){setSt("Bağlantı yok, bu cihazdaki veri gösteriliyor")}}
+pull();setInterval(pull,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
+</script>
+</body>
+</html>
